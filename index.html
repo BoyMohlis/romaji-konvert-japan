@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konverter Romaji - Jepang - Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-language"></i> Konverter Romaji - Jepang</h1>
+            <p class="subtitle">Konversi huruf latin (romaji) ke Hiragana, Katakana, Kanji + terjemahan Indonesia</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="romaji-input"><i class="fas fa-keyboard"></i> Masukkan teks Romaji:</label>
+                    <div class="input-with-example">
+                        <input type="text" id="romaji-input" placeholder="Contoh: konnichiwa, nihongo, ai, arigatou...">
+                        <div class="examples">
+                            <small>Contoh: 
+                                <span class="example" data-text="konnichiwa">konnichiwa</span>, 
+                                <span class="example" data-text="arigatou">arigatou</span>, 
+                                <span class="example" data-text="nihongo">nihongo</span>
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- GANTI bagian voice input dengan text-to-speech -->
+<div class="pronunciation-section">
+    <button id="pronounce-btn" class="btn-pronounce">
+        <i class="fas fa-volume-up"></i> Dengarkan Pelafalan
+    </button>
+    <div class="pronunciation-info">
+        <small><i class="fas fa-info-circle"></i> Klik untuk mendengarkan cara membaca dalam bahasa Jepang</small>
+    </div>
+    
+    <!-- Tambah select untuk pilih aksen -->
+    <div class="voice-options">
+        <label for="voice-select">Pilih Suara:</label>
+        <select id="voice-select">
+            <option value="">Suara Default</option>
+            <!-- Options akan diisi oleh JavaScript -->
+        </select>
+        
+        <label for="speed-select">Kecepatan:</label>
+        <select id="speed-select">
+            <option value="0.8">Lambat</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.2">Cepat</option>
+        </select>
+    </div>
+</div>
+                    <!-- Tambahkan setelah .input-with-example 
+<div class="voice-input-section">
+    <button id="voice-btn" class="btn-voice">
+        <i class="fas fa-microphone"></i> Input Suara
+    </button>
+    <div id="voice-status" class="voice-status">
+        <i class="fas fa-circle"></i> Siap mendengarkan
+    </div>
+    <div class="voice-hint">
+        <small><i class="fas fa-info-circle"></i> Katakan kata dalam bahasa Inggris/Jepang (romaji)</small>
+    </div>
+</div> -->
+                </div>
+                
+                <button id="translate-btn" class="btn-translate">
+                    <i class="fas fa-exchange-alt"></i> Terjemahkan
+                </button>
+                
+                <div class="options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="auto-translate" checked>
+                        <span>Terjemah otomatis saat ketik</span>
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="show-kanji" checked>
+                        <span>Tampilkan Kanji (jika ada)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Menerjemahkan...</p>
+                </div>
+
+                <div class="results" id="results">
+                    <div class="result-card hiragana">
+                        <div class="result-header">
+                            <h3><i class="fas fa-font"></i> Hiragana</h3>
+                            <button class="copy-btn" data-target="hiragana-text">
+                                <i class="far fa-copy"></i> Salin
+                            </button>
+                        </div>
+                        <div class="result-text" id="hiragana-text">-</div>
+                    </div>
+
+                    <div class="result-card katakana">
+                        <div class="result-header">
+                            <h3><i class="fas fa-bold"></i> Katakana</h3>
+                            <button class="copy-btn" data-target="katakana-text">
+                                <i class="far fa-copy"></i> Salin
+                            </button>
+                        </div>
+                        <div class="result-text" id="katakana-text">-</div>
+                    </div>
+
+                    <div class="result-card kanji">
+                        <div class="result-header">
+                            <h3><i class="fas fa-edit"></i> Kanji</h3>
+                            <button class="copy-btn" data-target="kanji-text">
+                                <i class="far fa-copy"></i> Salin
+                            </button>
+                        </div>
+                        <div class="result-text" id="kanji-text">-</div>
+                        <div class="reading" id="kanji-reading">-</div>
+                    </div>
+
+                    <div class="result-card meaning">
+                        <div class="result-header">
+                            <h3><i class="fas fa-flag"></i> Arti (Bahasa Indonesia)</h3>
+                            <button class="copy-btn" data-target="meaning-text">
+                                <i class="far fa-copy"></i> Salin
+                            </button>
+                        </div>
+                        <div class="result-text" id="meaning-text">-</div>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3><i class="fas fa-history"></i> Riwayat Terjemahan</h3>
+                    <div id="history-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Dibuat dengan <i class="fas fa-heart"></i> menggunakan API <a href="https://jisho.org/api/" target="_blank">Jisho</a> & <a href="https://mymemory.translated.net/" target="_blank">MyMemory</a></p>
+            <p class="disclaimer">Catatan: Terjemahan mungkin tidak 100% akurat untuk konteks tertentu.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
